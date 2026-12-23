@@ -390,7 +390,7 @@ em.m { background: var(--hi); color: var(--p-night); padding: 0 .12em; }
 .career .also .brand { height: 7.4rem; grid-row: span 2; } .career .also h3 { font-size: 2.1rem; } .career .also p { font-size: 1.7rem; line-height: 1.4; color: var(--soft); } .career .also .mono { font-size: 1.3rem; color: var(--mute); }
 .career .skills { left: 0; right: auto; top: 0; margin-top: 7rem; min-height: 21rem; } .career .pills { left: 40rem; width: 86rem; }
 .tools { padding-bottom: 7rem; }
-.s.career { min-height: 117.4rem; } .s.tools { min-height: 107.8rem; }
+.s.career { min-height: 117.4rem; }
 .tools .intro .head { font-size: 13rem; white-space: nowrap; }
 .tools .intro .head .m { display: inline-block; padding: 0 .12em .02em; transform: rotate(-1.7deg); }
 .tools section { display: grid; grid-template-columns: 31rem 1fr; gap: 2rem; padding: 2.4rem 0; border-top: .3rem solid var(--line); }
@@ -403,6 +403,30 @@ em.m { background: var(--hi); color: var(--p-night); padding: 0 .12em; }
 /* ==========================================================================
    MÓVIL (menos de 760 px): mismas piezas, en una sola columna
    ========================================================================== */
+/* --- Perfil: franja de experiencia --------------------------------------- */
+.years { left: calc(-1 * var(--g)); right: calc(-1 * var(--g)); top: 101rem; height: 36rem; padding: 0 calc(7rem + var(--g)); background: var(--p-blue); color: var(--p-night); display: grid; grid-template-columns: auto 1fr 42rem; align-items: center; column-gap: 3.4rem; }
+.years > b { font: 800 30rem/.74 var(--f-head); font-variation-settings: 'opsz' 14; letter-spacing: -.07em; padding-right: .06em; }
+.years .head { font-size: 5.8rem; line-height: .94; }
+.years ul { border-top: .25rem solid currentColor; }
+.years li { font: 800 2.9rem/6rem var(--f-head); font-variation-settings: 'opsz' 14; letter-spacing: -.035em; border-bottom: .25rem solid currentColor; white-space: nowrap; }
+
+/* --- Editorial con varias referencias ------------------------------------- */
+.chapter.long .sub { margin-top: 2.8rem; } .chapter.long .body { width: 74rem; margin-top: 2.4rem; } .chapter.long .note { left: 95rem; }
+.cats { grid-template-columns: repeat(6, 1fr); } .cats dd { font-size: 2rem; }
+.refs { display: flex; gap: 2.4rem; }
+.refs figure { flex: var(--r) 1 0; } .refs .zoom { box-shadow: 0 0 0 .3rem var(--line), .9rem .9rem 0 .3rem var(--line); } .refs .ph { background: #fff; }
+.refs figcaption { margin-top: 2.6rem; } .refs b { display: block; font: 800 2.6rem/1.1 var(--f-head); font-variation-settings: 'opsz' 14; letter-spacing: -.035em; text-transform: uppercase; } .refs span { display: block; margin-top: .5rem; font-size: 1.8rem; letter-spacing: -.015em; color: var(--soft); }
+.nodes .legend { grid-template-columns: repeat(3, 1fr); } .nodes .pin { background: var(--p-night); }
+.demo { margin-top: 4rem; background: var(--p-night); } .demo video { display: block; width: 100%; height: auto; } .demo figcaption { padding: 1rem 1.6rem; color: var(--p-paper); }
+.results .intro .hand { font-size: 3.2rem; } .s.results { padding-bottom: 0; }
+.sheet8 { margin: 0 calc(-7rem - var(--g)); display: grid; gap: 1rem; grid-template-columns: repeat(10, 1fr); }
+.sheet8 figure { position: relative; grid-column: span 2; } .sheet8 .zoom { height: 100%; }
+.sheet8 figure:nth-child(1) { grid-column: 1 / span 6; grid-row: 1 / span 3; } .sheet8 figure:nth-child(2) { grid-column: 7 / span 4; grid-row: 1 / span 2; }
+.sheet8 figure:nth-child(5) { grid-column: 1 / span 4; grid-row: 4 / span 2; } .sheet8 figure:nth-child(6) { grid-column: 5 / span 2; grid-row: 4; } .sheet8 figure:nth-child(7) { grid-column: 5 / span 2; grid-row: 5; } .sheet8 figure:nth-child(8) { grid-column: 7 / span 4; grid-row: 4 / span 2; }
+.sheet8 figcaption { position: absolute; left: 0; bottom: 0; padding: .6rem 1.2rem; font-size: 1.2rem; background: var(--p-night); color: #fff; pointer-events: none; }
+.versus .intro .mark, .inputs .intro .mark { margin-top: 1.4rem; }
+.versus .answers .card { bottom: 7.4rem; } .versus figcaption .mono { flex: none; white-space: nowrap; } .versus .card .ph { background: #fff; } .versus figcaption .hand { text-align: right; }
+
 @media (max-width: 759px) {
   html { font-size: calc(100vw / 39); }
   .s:not(.marquee) { height: auto; padding: 2.4rem 2.4rem 5.6rem; display: flow-root; }
@@ -483,6 +507,12 @@ em.m { background: var(--hi); color: var(--p-night); padding: 0 .12em; }
   .career .also { grid-template-columns: 1fr; gap: 1.8rem; margin-top: 3.6rem; } .career .also li { grid-template-columns: 11rem 1fr; gap: .4rem 1.4rem; } .career .also .brand { height: 6rem; } .career .also h3 { font-size: 1.7rem; } .career .also p { font-size: 1.5rem; } .career .also .mono { font-size: 1.1rem; }
   .career .skills { min-height: 0; } .career .pills { width: auto; }
   .tools .intro .head { font-size: 5.6rem; } .tools section { grid-template-columns: 1fr; gap: 1.8rem; padding: 1.8rem 0 2.4rem; } .tools h3 { font-size: 2.2rem; } .tools h3 br { display: none; } .tools ul { grid-template-columns: repeat(5, 1fr); gap: 1.8rem .2rem; } .tools li { font-size: 1.15rem; } .tools li span { width: 5.8rem; height: 5.8rem; border-radius: 1.3rem; margin-bottom: .7rem; } .tools li img { width: 4rem; height: 4rem; }
+  .s .years { margin: 5rem -2.4rem -5.6rem; padding: 3.6rem 2.4rem 4rem; height: auto; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.2rem; row-gap: 3rem; } .years > b { font-size: 12.6rem; } .s .years .head { font-size: 2.45rem; } .years ul { grid-column: 1 / -1; } .years li { font-size: 2.4rem; line-height: 5rem; }
+  .chapter.long .body { width: auto; } .s.chapter.long .lead .body { margin-top: 2rem; } .s.results:not(.marquee) { padding-bottom: 0; } .s .chapter.long .sub, .chapter.long .sub { font-size: 2.3rem; margin-top: 2rem; } .chapter.long .note { left: auto; }
+  .refs { flex-wrap: wrap; gap: 2.4rem 1.6rem; } .refs figure:first-child { flex: 0 0 100%; } .refs b { font-size: 1.8rem; } .refs span { font-size: 1.5rem; } .refs figcaption { margin-top: 1.8rem; }
+  .nodes .legend { grid-template-columns: 1fr 1fr; }
+  .results .intro .hand { font-size: 2.2rem; }
+  .sheet8 { margin: 0 -2.4rem; gap: .5rem; grid-template-columns: 1fr 1fr; } .sheet8 figure:nth-child(n) { grid-column: auto; grid-row: auto; } .sheet8 figure:nth-child(1), .sheet8 figure:nth-child(2), .sheet8 figure:nth-child(5), .sheet8 figure:nth-child(8) { grid-column: 1 / -1; } .sheet8 figcaption { font-size: 1rem; padding: .4rem .8rem; }
 }
 
 @media print { body { background: none; } .s { break-inside: avoid; } }

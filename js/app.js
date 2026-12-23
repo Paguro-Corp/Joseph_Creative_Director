@@ -32,7 +32,7 @@
   };
   const burst = b => b ? `<div class="burst${b.line === false ? '' : ' line'}" data-burst style="left:${b.x / 10}rem;top:${b.y / 10}rem;--r:${b.r};--a:${b.a ?? 9}deg;${b.color ? `--b:var(${b.color});` : ''}"><svg viewBox="0 0 200 200" aria-hidden="true"><polygon points="${star(100, 100, 98, 80, b.points || 16)}"/></svg>${b.text ? `<b>${rich(b.text)}</b>` : ''}</div>` : '';
   const bar = s => s.left || s.right ? `<div class="bar"><span>${esc(s.left)}</span><span>${esc(s.right)}</span></div>` : '';
-  const meta = m => `<dl class="meta">${m.map(([k, v, href]) => `<div><dt>${esc(k)}</dt><dd>${href ? `<a href="${esc(href)}">${esc(v)}</a>` : esc(v)}</dd></div>`).join('')}</dl>`;
+  const meta = (m, cls = '') => `<dl class="meta${cls}">${m.map(([k, v, href]) => `<div><dt>${esc(k)}</dt><dd>${href ? `<a href="${esc(href)}">${esc(v)}</a>` : esc(v)}</dd></div>`).join('')}</dl>`;
   const stack = (imgs, w, h) => `<div class="stack" style="--w:${w / 10}rem;--hh:${h / 10}rem">${imgs.map(i => `<div class="card">${ph(i, w - 24, h - 24)}</div>`).join('')}</div>`;
 
   /* --- Rejillas: centro x, centro y, ancho, alto, giro (medidas de la referencia) --- */
@@ -87,9 +87,9 @@
       const run = s.items.map(t => `<span>${esc(t)}</span>${st}`).join('');
       return [150, `<div data-marquee="${s.speed || 60}">${run}${run}${run}${run}</div>`];
     },
-    about: s => [1040, `${bar(s)}<div class="polaroid">${ph(s.image, 400, 532)}<p class="cap">${esc(s.caption)}</p></div><span class="tape"></span>${burst(s.burst)}
+    about: s => [s.years ? 1370 : 1040, `${bar(s)}<div class="polaroid">${ph(s.image, 400, 532)}<p class="cap">${esc(s.caption)}</p></div><span class="tape"></span>${burst(s.burst)}
       <h2 class="head">${lines(s.title)}</h2><p class="sub">${rich(s.lead)}</p><p class="body">${rich(s.body)}</p>
-      <dl class="facts">${s.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`],
+      <dl class="facts">${s.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${s.years ? `<div class="years"><b>${esc(s.years.n)}</b><p class="head">${lines(s.years.text)}</p><ul>${s.years.roles.map(r => `<li>${esc(r)}</li>`).join('')}</ul></div>` : ''}`],
     stats: s => [640, `${bar(s)}<h2 class="head">${lines(s.title)}</h2><ul>${s.items.map(i => `<li><b>${esc(i.n)}</b><p class="mono">${esc(i.label)}</p><p class="hand">${esc(i.hand)}</p></li>`).join('')}</ul>`],
     grid: s => {
       const G = s.images.length > 12 ? GRID16 : GRID12, big = s.images.length > 12;
@@ -115,7 +115,7 @@
     },
     /* Herramientas: una fila por categoría, todos los logos en la misma caja */
     tools: s => ['auto', `${bar(s)}<div class="intro"><h2 class="head">${rich(s.title)}</h2><p class="body">${rich(s.body)}</p></div>${s.groups.map(g => `<section><h3>${rich(g.title)}</h3><ul>${g.items.map(([n, f]) => `<li><span><img ${lazy}src="assets/00-global/tools/${esc(f)}.webp" alt="" width="224" height="224"></span>${esc(n)}</li>`).join('')}</ul></section>`).join('')}`, 'flow'],
-    chapter: s => [980, `${bar(s)}<span class="num" aria-hidden="true">${esc(s.n)}</span><div class="lead"><h2 class="head"${s.size ? ` style="font-size:${s.size / 10}rem"` : ''}>${lines(s.title)}</h2><p class="body">${rich(s.body)}</p></div><p class="note"><span class="tape"></span>${rich(s.note)}</p>${meta(s.meta)}`],
+    chapter: s => [980, `${bar(s)}<span class="num" aria-hidden="true">${esc(s.n)}</span><div class="lead"><h2 class="head"${s.size ? ` style="font-size:${s.size / 10}rem"` : ''}>${lines(s.title)}</h2>${s.sub ? `<p class="sub">${rich(s.sub)}</p>` : ''}<p class="body">${rich(s.body)}</p></div><p class="note"><span class="tape"></span>${rich(s.note)}</p>${s.cats ? meta(s.cats.map((c, i) => [String(i + 1).padStart(2, '0'), c]), ' cats') : meta(s.meta)}`, s.sub ? 'long' : ''],
     wide: s => [956, `${ph(s.image, 1260, 835)}<p class="cap">${esc(s.caption)}</p>`],
     framed: s => [981, `<div class="card line">${ph(s.image, 1234, 809)}</div><p class="cap">${esc(s.caption)}</p>`],
     pics: s => {
@@ -200,6 +200,16 @@
       <h3 class="head">${esc(s.sequence.title)}</h3><ol class="shots">${s.sequence.shots.map(q => `<li>${zoom(q.image, 4, 5)}<p class="mono">${esc(q.n)} · ${esc(q.lens)}</p><b>${esc(q.title)}</b><p>${esc(q.light)}</p></li>`).join('')}</ol>`, 'flow'],
     /* Cierre: mosaicos a sangre con una imagen dominante */
     finale: s => ['auto', `${bar(s)}${intro(s)}${s.blocks.map(b => `<div class="wallset n${b.length}">${b.map(im => zoom(im, 4, 5)).join('')}</div>`).join('')}${meta(s.credits)}`, 'flow'],
+
+    /* ---- Editorial con varias referencias ---- */
+    /* Referencias originales: columnas proporcionales, misma altura, sin recorte */
+    inputs: s => ['auto', `${bar(s)}${intro(s)}<div class="refs">${s.items.map(r => `<figure style="--r:${r.image.w / r.image.h}">${zoom({ ...r.image, fit: 'contain' }, r.image.w, r.image.h)}<figcaption><b>${esc(r.label)}</b><span>${esc(r.text)}</span></figcaption></figure>`).join('')}</div>`, 'flow'],
+    /* Captura del workflow + video opcional + capacidades */
+    nodes: s => ['auto', `${bar(s)}${intro(s)}<div class="wall">${zoom(s.board, s.board.w, s.board.h)}<span class="mono hint">${esc(s.hint)}</span></div>${s.video ? `<figure class="demo"><video src="${esc(s.video)}" ${s.poster ? `poster="${esc(s.poster)}"` : ''} muted loop playsinline controls preload="metadata"></video><figcaption class="mono">${esc(s.videoLabel)}</figcaption></figure>` : ''}<ol class="legend">${s.points.map(([k, v], i) => `<li><i class="pin">${i + 1}</i><div><b>${esc(k)}</b><p>${esc(v)}</p></div></li>`).join('')}</ol>`, 'flow'],
+    /* Galería a sangre: ocho cuadrados de tres tamaños */
+    results: s => ['auto', `${bar(s)}${intro(s)}<div class="sheet8">${s.images.map((im, i) => `<figure>${zoom(im, 1, 1)}<figcaption class="mono">${esc(im.label)}</figcaption></figure>`).join('')}</div>`, 'flow'],
+    /* Referencia (tarjeta) sobre el resultado */
+    versus: s => ['auto', `${bar(s)}${intro(s)}<div class="answers">${s.pairs.map(p => `<figure>${zoom(p.image, 1, 1)}<div class="card">${zoom({ ...p.ref, fit: 'contain' }, p.ref.w, p.ref.h)}</div><figcaption><span class="mono">${esc(p.from)}<br>→ ${esc(p.to)}</span><span class="hand">${esc(p.note)}</span></figcaption></figure>`).join('')}</div>`, 'flow'],
 
     contact: s => [1060, `${bar(s)}<h2 class="head">${lines(s.title)}</h2>${burst(s.burst)}${burst(s.burst2)}<p class="hand">${rich(s.hand)}</p>${meta(s.meta)}`]
   };
@@ -330,14 +340,14 @@
   window.PORTFOLIO_SEEK = seek;
   seek(+query.get('t') || 0);
   const still = query.has('t') || matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (query.has('t')) document.querySelectorAll('.film video').forEach(v => v.removeAttribute('controls')); // exportación: solo la imagen fija
+  if (query.has('t')) document.querySelectorAll('.s video').forEach(v => v.removeAttribute('controls')); // exportación: solo la imagen fija
   if (!still) {
     const seen = new Set();
     const io = new IntersectionObserver(es => es.forEach(e => seen[e.isIntersecting ? 'add' : 'delete'](e.target)), { rootMargin: '100px' });
     document.querySelectorAll('.s').forEach(s => io.observe(s));
     // El video solo corre mientras se ve en pantalla
     const vo = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .35 });
-    document.querySelectorAll('.film video').forEach(v => vo.observe(v));
+    document.querySelectorAll('.s video').forEach(v => vo.observe(v));
     animated.forEach(a => a[2] = a[0].closest('.s'));
     const loop = t => { animated.forEach(a => { if (seen.has(a[2])) a[1](t); }); requestAnimationFrame(loop); };
     requestAnimationFrame(loop);

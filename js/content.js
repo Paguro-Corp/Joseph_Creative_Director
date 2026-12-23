@@ -12,7 +12,7 @@
    - hide: true  oculta una sección sin borrarla.
    - Los textos entre [CORCHETES] son datos pendientes de Joseph.
    ========================================================================== */
-const G = 'assets/00-global/', P1 = 'assets/01-pagurai/', CF = P1 + 'frames/', SB = P1 + 'storyboard/scene-', P2 = 'assets/02-pagureo/', P3 = 'assets/03-jeffrey/', JB = P3 + 'boards/', JN = P3 + 'nights/', JF = P3 + 'final/', P4 = 'assets/04-colchones/', AR = 'assets/05-archive/';
+const G = 'assets/00-global/', P1 = 'assets/01-pagurai/', CF = P1 + 'frames/', SB = P1 + 'storyboard/scene-', P2 = 'assets/02-pagureo/', P3 = 'assets/03-jeffrey/', JB = P3 + 'boards/', JN = P3 + 'nights/', JF = P3 + 'final/', P4 = 'assets/04-fashion/', AR = 'assets/05-archive/';
 
 window.PORTFOLIO = { sections: [
 
@@ -35,8 +35,10 @@ window.PORTFOLIO = { sections: [
     burst: { x: 499, y: 820, r: 100, a: 9, text: `Taste\nis not\na prompt` },
     title: `Hey, it's\n[[Joseph.]]`,
     lead: `I turn briefs into worlds.\n((AI just builds them faster.))`,
-    body: `I start where any director starts: references, a character, a product and a reason to look. Then I board it, generate it, throw most of it away and finish what is left. The tools are new. The job isn't.`,
-    facts: [['Role', 'AI Creative Director'], ['Studio', 'Creative Director & Partner, Pagurai'], ['Focus', 'E-commerce, product and campaign film']] },
+    body: `Fashion Designer with 10+ years of experience in the fashion industry, combining creative direction, marketing strategy, and AI-powered visual production. The tools are new. The job isn't.`,
+    facts: [['Role', 'AI Creative Director'], ['Studio', 'Creative Director & Partner, Pagurai'], ['Focus', 'E-commerce, product and campaign film']],
+    /* Franja destacada: cifra, frase y roles */
+    years: { n: '10+', text: `Years of\nindustry\nexperience`, roles: ['Marketing Strategist', 'Creative Director', 'Creative Assistant', 'Fashion Designer'] } },
 
   { id: 'receipts', type: 'stats', theme: 'night', left: 'What is inside', right: 'Counted, not estimated',
     title: 'The count.',
@@ -50,7 +52,7 @@ window.PORTFOLIO = { sections: [
     title: 'First looks', hand: 'what was left after the edit',
     images: [P2 + 'poster-01.jpg', P3 + 'detail-02.jpg', { src: P1 + 'look-02.jpg', pos: '50% 12%' }, P1 + 'board-02.jpg',
       { src: P3 + 'vintage-02.jpg', pos: '50% 55%' }, { src: P2 + 'stack-02.jpg', pos: '50% 62%' }, P3 + 'detail-03.jpg', { src: P2 + 'look-02.jpg', pos: '40% 55%' },
-      P2 + 'board-04.jpg', { src: P3 + 'between-01.jpg', pos: '50% 40%' }, { src: P4 + 'uneven-01.jpg', pos: '60% 40%' }, P1 + 'board-04.jpg'] },
+      P2 + 'board-04.jpg', { src: P3 + 'between-01.jpg', pos: '50% 40%' }, { src: P4 + 'hero-portrait.webp', pos: '50% 20%' }, P1 + 'board-04.jpg'] },
 
   { id: 'contents', type: 'index', theme: 'paper', left: 'Contents', right: 'Four projects',
     title: `Pick a\n[[project]]`,
@@ -59,7 +61,7 @@ window.PORTFOLIO = { sections: [
       { n: '01', to: 'pagurai', color: '--p-blue', a: -4, size: [132, 92], image: P1 + 'board-02.jpg', title: 'Pagurai', sub: 'AI creative direction & content production', hand: `the studio as its own client` },
       { n: '02', to: 'pagureo', color: '--p-pink', a: 4, image: P2 + 'stack-01.jpg', title: 'Pagureo', sub: 'E-commerce creative direction & advertising', hand: `a sofa with opinions` },
       { n: '03', to: 'jeffrey', color: '--p-indigo', a: -4, image: P3 + 'detail-01.jpg', title: `Jeffrey\nLevinson`, sub: 'Three Nights campaign', hand: `one bag, one night, no speech` },
-      { n: '04', to: 'colchones', color: '--p-cobalt', a: 4, image: P4 + 'uneven-02.jpg', title: 'Colchones', sub: 'Product creative direction & commercial content', hand: `making "flat" interesting` } ] },
+      { n: '04', to: 'fashion', color: '--p-cobalt', a: 4, image: { src: P4 + 'eyewear.webp', pos: '45% 50%' }, title: `AI fashion\neditorial`, sub: 'Multi-reference image generation', hand: `one face, eight cameras` } ] },
 
   { id: 'road', type: 'career', theme: 'night', left: 'Professional experience', right: '2020 → 2025',
     title: 'How I {{got}} here',
@@ -75,14 +77,13 @@ window.PORTFOLIO = { sections: [
       pills: [['Creative direction', '--p-blue', -2], ['Storyboards', '--p-paper', 1.5], ['Casting AI characters', '--p-pink', -1], ['Moodboards', '--p-indigo', 2], ['Product imagery', '--p-paper', -1.5], ['Campaign concepts', '--p-blue', 1], ['Light and lens', '--p-indigo', -2], ['The edit', '--p-pink', 2]] } },
 
   /* Cada herramienta: [nombre, archivo en assets/00-global/tools/ sin .webp] */
-  { id: 'tools', type: 'tools', theme: 'paper', left: 'Tools & technologies', right: 'Design · AI · Code · Automation',
+  { id: 'tools', type: 'tools', theme: 'paper', left: 'Tools & technologies', right: 'Design · AI · Video · Code',
     title: `The [[toolkit]]`,
     body: `Images are one part of the job. The rest is design, code and the workflows that hold it together.`,
     groups: [
-      { title: `Creative design & \npost-production`, items: [['Photoshop', 'photoshop'], ['Illustrator', 'illustrator'], ['After Effects', 'after-effects'], ['CapCut', 'capcut'], ['Figma', 'figma']] },
-      { title: `Generative AI & \nvisual production`, items: [['Magnific', 'magnific'], ['ComfyUI', 'comfyui'], ['Higgsfield', 'higgsfield'], ['Kling AI', 'kling'], ['Dreamina', 'dreamina'], ['Seedance', 'seedance'], ['fal', 'fal']] },
-      { title: `Development & \ndeployment`, items: [['Vercel', 'vercel'], ['GitHub', 'github'], ['Claude Code', 'claude-code'], ['Codex', 'codex'], ['Antigravity', 'antigravity']] },
-      { title: `AI automation & \nworkflows`, items: [['Claude', 'claude'], ['n8n', 'n8n'], ['Zapier', 'zapier'], ['HubSpot', 'hubspot'], ['GoHighLevel', 'gohighlevel']] } ] },
+      { title: `Creative design & \npost-production`, items: [['Photoshop', 'photoshop'], ['Illustrator', 'illustrator'], ['After Effects', 'after-effects'], ['Premiere Pro', 'premiere-pro'], ['CapCut', 'capcut'], ['Figma', 'figma']] },
+      { title: `Generative AI & \nvisual production`, items: [['Magnific', 'magnific'], ['ComfyUI', 'comfyui'], ['Higgsfield', 'higgsfield'], ['Kling AI', 'kling'], ['Dreamina', 'dreamina'], ['fal', 'fal'], ['Blender', 'blender']] },
+      { title: `Miscellaneous`, items: [['Vercel', 'vercel'], ['GitHub', 'github'], ['Claude Code', 'claude-code'], ['Codex', 'codex'], ['Antigravity', 'antigravity']] } ] },
 
   /* ===================== 01 · PAGURAI ===================== */
   { id: 'pagurai', type: 'chapter', theme: 'blue', n: '01', left: 'Chapter 01', right: 'Pagurai',
@@ -275,31 +276,55 @@ window.PORTFOLIO = { sections: [
         { src: JN + 'exit.webp', alt: 'Leaving the opera house at night' } ] ],
     credits: [['Creative Director & Partner', 'Joseph Arce'], ['Creative direction & brand strategy', 'Paguro Creative / Pagurai'], ['Content creation & development', 'Danna Olarte'], ['Client', 'Jeffrey Levinson']] },
 
-  /* ===================== 04 · COLCHONES ===================== */
-  { id: 'colchones', type: 'chapter', theme: 'cobalt', n: '04', left: 'Chapter 04', right: 'Colchones',
-    title: `Colchones,\nwide awake`,
-    body: `A mattress is a grey rectangle until someone\nlies on it. The work was finding that someone.`,
-    note: `quality control took a nap`,
-    meta: [['Client', '[CLIENT NAME]'], ['Role', 'Product creative direction'], ['Scope', 'Commercial content'], ['Year', '2026']] },
+  /* ===================== 04 · AI FASHION EDITORIAL ===================== */
+  { id: 'fashion', type: 'chapter', theme: 'cobalt', n: '04', left: 'Chapter 04', right: 'AI fashion editorial',
+    title: `AI fashion\neditorial`,
+    sub: `Multi-reference image generation\n& visual consistency`,
+    body: `A multi-reference AI production workflow designed to integrate a consistent digital character, fashion accessories, and technology products into a cohesive editorial campaign across multiple camera angles and compositions.`,
+    note: `same face, eight cameras`,
+    cats: ['AI creative direction', 'Fashion editorial', 'Product integration', 'Character consistency', 'ComfyUI workflows', 'AI video production'] },
 
-  { id: 'colchones-hero', type: 'framed', theme: 'cobalt', image: { src: P4 + 'framed-01.jpg', pos: '50% 62%' }, caption: 'the grey rectangle, looking its best' },
+  /* w y h: medidas del original. Las tres columnas quedan a la misma altura sin recortar nada */
+  { id: 'fashion-inputs', type: 'inputs', theme: 'paper', left: '01 · Creative inputs', right: 'Three original references',
+    title: `Creative\n[[inputs]]`, body: `One character. Multiple products. One visual identity.`,
+    items: [
+      { label: 'Subject reference', text: 'Blue hair, black velvet suit', image: { src: P4 + 'ref-subject.webp', w: 1024, h: 1536, alt: 'Subject reference: woman with blue hair in a black velvet suit' } },
+      { label: 'Product reference 01', text: 'Silver tech eyewear', image: { src: P4 + 'ref-eyewear.webp', w: 736, h: 736, alt: 'Product reference: silver tech glasses with two lens cameras' } },
+      { label: 'Product reference 02', text: 'Gold necklace, letter M', image: { src: P4 + 'ref-necklace.webp', w: 1199, h: 1599, alt: 'Product reference: gold necklace with a letter M pendant' } } ] },
 
-  { id: 'colchones-sizes', type: 'pics', layout: 'cards', theme: 'cobalt',
-    items: [{ image: { src: P4 + 'size-01.png', fit: 'contain' }, caption: '100, for one' }, { image: { src: P4 + 'size-02.png', fit: 'contain' }, caption: '120, for one who moves' }, { image: { src: P4 + 'size-03.png', fit: 'contain' }, caption: '140, for negotiations' }] },
+  /* video: ruta del video que muestra el workflow (por ejemplo P4 + 'workflow.mp4'). Mientras esté vacío no aparece */
+  { id: 'fashion-workflow', type: 'nodes', theme: 'blue', left: '02 · The workflow', right: 'Built in ComfyUI',
+    title: `The\nworkflow`, body: `From individual references to a cohesive editorial system.`,
+    board: { src: P4 + 'workflow.webp', w: 1352, h: 777, alt: 'ComfyUI workflow: Load Subject Image, Load Outfit Image 1 and Load Outfit Image 2 nodes' }, hint: 'Open the workflow +',
+    video: '', poster: '', videoLabel: 'The workflow, running',
+    points: [['Multi-reference generation', 'Three separate images feed one picture.'], ['Subject identity', 'The same face and hair in every frame.'], ['Product integration', 'Glasses and necklace are worn, not pasted.'],
+      ['Controlled composition', 'Framing and pose are directed, shot by shot.'], ['Consistent styling', 'One black suit from first frame to last.'], ['Multiple perspectives', 'High, low, profile and close-up.']] },
 
-  { id: 'colchones-campaign', type: 'pics', layout: 'uneven', theme: 'cobalt',
-    items: [{ image: { src: P4 + 'uneven-01.jpg', pos: '50% 35%' }, caption: 'morning, eventually' }, { image: P4 + 'uneven-02.jpg', caption: 'touch before price' }, { image: P4 + 'uneven-03.jpg', caption: 'slippers stay' }] },
+  /* El orden decide el tamaño: 1 enorme, 2 grande, 3 y 4 pequeñas · 5 grande, 6 y 7 pequeñas, 8 grande */
+  { id: 'fashion-results', type: 'results', theme: 'night', left: '03 · Editorial results', right: 'Eight frames',
+    title: `Editorial\n{{results}}`, hand: `one identity. multiple perspectives.`,
+    images: [
+      { label: 'Hero portrait', src: P4 + 'hero-portrait.webp', alt: 'Portrait with silver tech glasses and gold M necklace' },
+      { label: 'Eyewear close-up', src: P4 + 'eyewear.webp', alt: 'Close-up of the silver glasses, one hand on the frame' },
+      { label: 'Side profile', src: P4 + 'side-profile.webp', alt: 'Side profile in the black suit' },
+      { label: 'Jewelry detail', src: P4 + 'jewelry.webp', alt: 'Detail of the gold M necklace on the skin' },
+      { label: 'Full body', src: P4 + 'full-body.webp', alt: 'Full body, looking over the glasses' },
+      { label: 'High-angle shot', src: P4 + 'high-angle.webp', alt: 'High-angle view from above' },
+      { label: 'Low-angle shot', src: P4 + 'low-angle.webp', alt: 'Low-angle full-length view' },
+      { label: 'Technology product integration', src: P4 + 'technology.webp', alt: 'Holding an RTX 6000 PRO graphics card towards the camera' } ] },
 
-  { id: 'colchones-storyboard', type: 'sequence', theme: 'paper', left: 'Chapter 04 · Storyboard', right: 'First frame → last frame',
-    title: 'Good morning', hand: 'the motion goes in between',
-    shots: [
-      { n: 'First frame', image: { src: P4 + 'uneven-03.jpg', pos: '50% 60%' }, camera: 'Wide · high angle', note: 'an empty bed, slippers waiting' },
-      { n: 'Last frame', image: { src: P4 + 'uneven-01.jpg', pos: '50% 38%' }, camera: 'Wide · eye level', note: 'someone slept very well' } ] },
+  { id: 'fashion-consistency', type: 'versus', theme: 'paper', left: '04 · Product & character consistency', right: 'Reference → Result',
+    title: `Reference\n[[to result]]`, body: `What went in, next to what came out.`,
+    pairs: [
+      { from: 'Subject reference', to: 'Editorial character', note: 'same hair, same suit', ref: { src: P4 + 'ref-subject.webp', w: 1024, h: 1536, alt: 'Subject reference' }, image: { src: P4 + 'low-angle.webp', pos: '52% 50%', alt: 'Editorial character in the same black suit' } },
+      { from: 'Eyewear reference', to: 'Editorial integration', note: 'both cameras in place', ref: { src: P4 + 'ref-eyewear.webp', w: 736, h: 736, alt: 'Eyewear reference' }, image: { src: P4 + 'eyewear.webp', pos: '42% 50%', alt: 'The same glasses worn by the character' } },
+      { from: 'Jewelry reference', to: 'Editorial integration', note: 'the M, down to the curl', ref: { src: P4 + 'ref-necklace.webp', w: 1199, h: 1599, alt: 'Necklace reference' }, image: { src: P4 + 'jewelry.webp', pos: '52% 50%', alt: 'The same necklace worn by the character' } } ] },
 
-  { id: 'colchones-film', type: 'film', theme: 'navy', left: 'Now showing', right: 'Product film · Pending',
-    frames: [P4 + 'film-01.jpg'], video: '',
-    kicker: 'Chapter 04 · The film', title: `[Film\ntitle]`, hand: `[one line about the film]`,
-    body: `[Two sentences: what happens in the film and what it was made for.]` },
+  /* Cierre del proyecto. Al recibir el video: ponerlo en video: y borrar hide */
+  { id: 'fashion-film', type: 'film', format: 'cinema', theme: 'navy', hide: true, left: '05 · Final motion', right: 'AI fashion editorial',
+    video: P4 + 'film.mp4', poster: P4 + 'film-poster.jpg',
+    kicker: 'From still images to motion', title: `Final\nmotion`, hand: `she finally moves`,
+    body: `The editorial, in motion.` },
 
   /* ===================== CIERRE ===================== */
   { id: 'workflow', type: 'rows', theme: 'night', left: 'Production workflow', right: 'Every project, same order',
