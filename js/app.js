@@ -24,9 +24,11 @@
     return (cx + d * Math.cos(a)).toFixed(1) + ',' + (cy + d * Math.sin(a)).toFixed(1);
   }).join(' ');
   const src = i => (i && typeof i === 'object') ? i : { src: i };
+  // Cada imagen se descarga al acercarse a ella (al exportar, ?t=, se cargan todas)
+  const lazy = query.has('t') ? '' : 'loading="lazy" ';
   const ph = (image, w, h, extra = '') => {
     const i = src(image), contain = i.fit === 'contain' ? ' contain' : '';
-    return `<div class="ph${contain}" data-slot="${esc(i.src)}\n${Math.round(w * 2)} × ${Math.round(h * 2)} px" style="--ar:${w}/${h};${i.pos ? `--pos:${i.pos};` : ''}${i.bg ? `background:${i.bg};` : ''}${extra}"><img src="${esc(i.src)}" alt="${esc(i.alt || '')}"></div>`;
+    return `<div class="ph${contain}" data-slot="${esc(i.src)}\n${Math.round(w * 2)} × ${Math.round(h * 2)} px" style="--ar:${w}/${h};${i.pos ? `--pos:${i.pos};` : ''}${i.bg ? `background:${i.bg};` : ''}${extra}"><img ${lazy}src="${esc(i.src)}" alt="${esc(i.alt || '')}"></div>`;
   };
   const burst = b => b ? `<div class="burst${b.line === false ? '' : ' line'}" data-burst style="left:${b.x / 10}rem;top:${b.y / 10}rem;--r:${b.r};--a:${b.a ?? 9}deg;${b.color ? `--b:var(${b.color});` : ''}"><svg viewBox="0 0 200 200" aria-hidden="true"><polygon points="${star(100, 100, 98, 80, b.points || 16)}"/></svg>${b.text ? `<b>${rich(b.text)}</b>` : ''}</div>` : '';
   const bar = s => s.left || s.right ? `<div class="bar"><span>${esc(s.left)}</span><span>${esc(s.right)}</span></div>` : '';
@@ -72,7 +74,7 @@
   const sketch = i => `<div class="ph sk${src(i).frame ? ' bd' : ''}" data-slot="${esc(src(i).src)}"><img src="${esc(src(i).src)}" alt="${esc(src(i).alt || '')}"></div>`;
 
   /* Imagen ampliable: al pulsarla se abre en el visor. full = otra imagen para el visor (por ejemplo, la ficha completa) */
-  const zoom = (im, w, h, cls = '') => `<button type="button" class="zoom ${cls}" data-full="${esc(im.full || im.src)}" style="--r:${(w / h).toFixed(4)}" aria-label="Enlarge: ${esc(im.alt)}">${ph(im, w, h).replace('<img ', query.has('t') ? '<img ' : '<img loading="lazy" ')}</button>`;
+  const zoom = (im, w, h, cls = '') => `<button type="button" class="zoom ${cls}" data-full="${esc(im.full || im.src)}" style="--r:${(w / h).toFixed(4)}" aria-label="Enlarge: ${esc(im.alt)}">${ph(im, w, h)}</button>`;
   const intro = s => `<div class="intro"><h2 class="head xl">${lines(s.title)}</h2>${s.body ? `<p class="body">${rich(s.body)}</p>` : `<p class="hand">${rich(s.hand)}</p>`}</div>`;
   const points = p => `<dl class="points">${p.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${rich(v)}</dd></div>`).join('')}</dl>`;
 
