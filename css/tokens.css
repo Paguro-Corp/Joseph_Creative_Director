@@ -1,0 +1,56 @@
+/* ==========================================================================
+   SISTEMA CROMÁTICO
+   Todos los colores salen de los archivos de Pagurai (theme.css / globals.css).
+   Cambia un valor aquí y cambia en todo el portafolio.
+   ========================================================================== */
+:root {
+  /* Pagurai */
+  --p-night:   #0a0a0f;  /* fondo base oscuro */
+  --p-navy:    #09111f;  /* panel oscuro */
+  --p-ink:     #101827;  /* tinta del tema claro */
+  --p-paper:   #f4f6fa;  /* papel */
+  --p-ice:     #f5f8ff;  /* fondo del tema claro */
+  --p-white:   #ffffff;
+  --p-blue:    #0098ff;  /* acento principal */
+  --p-cobalt:  #0055ff;  /* acento fuerte */
+  --p-deep:    #0360ab;  /* final del degradado azul */
+  --p-pink:    #e72175;  /* acento secundario */
+  --p-pink-2:  #c91562;  /* rosa del tema claro */
+  --p-wine:    #a0104a;  /* final del degradado rosa */
+  --p-indigo:  #6366f1;  /* tercer resplandor: rgb(99,102,241) */
+
+  /* Función que cumple cada color (equivalencia con Savage Mode) */
+  --hi:        var(--p-blue);    /* verde lima  -> azul eléctrico */
+  --hot:       var(--p-pink);    /* rosa        -> rosa neón */
+  --hot-paper: var(--p-pink-2);  /* rojo-naranja sobre crema -> rosa del tema claro */
+  --third:     var(--p-indigo);  /* amarillo en píldoras -> índigo */
+  --note:      var(--p-paper);   /* nota adhesiva amarilla -> papel */
+  --line:      var(--p-night);   /* contornos y sombras duras */
+
+  /* Fondos con textura: retícula de 40 px y resplandores de Pagurai */
+  --grid-on-dark:  linear-gradient(rgba(255,255,255,.018) .1rem, transparent .1rem),
+                   linear-gradient(90deg, rgba(255,255,255,.018) .1rem, transparent .1rem);
+  --glow-on-dark:  radial-gradient(circle at 82% 38%, rgba(0,152,255,.15), transparent 42%),
+                   radial-gradient(circle at 10% 88%, rgba(231,33,117,.09), transparent 36%);
+  --grid-on-paper: linear-gradient(rgba(16,24,39,.022) .1rem, transparent .1rem),
+                   linear-gradient(90deg, rgba(16,24,39,.022) .1rem, transparent .1rem);
+
+  /* Tipografía de la referencia */
+  --f-head: 'Bricolage Grotesque', 'Arial Black', sans-serif;
+  --f-body: 'Inter Tight', Arial, sans-serif;
+  --f-mono: 'Space Mono', 'Courier New', monospace;
+  --f-hand: 'Permanent Marker', 'Comic Sans MS', cursive;
+}
+
+/* Temas de sección: se eligen con  theme: '...'  en js/content.js */
+[data-theme] { --fg: var(--p-paper); --soft: rgba(244,246,250,.72); --mute: rgba(244,246,250,.62); --num: var(--hi); --hand: var(--hot); background-color: var(--bg); color: var(--fg); }
+[data-theme='night']  { --bg: var(--p-night); background-image: var(--grid-on-dark), var(--glow-on-dark); background-size: 4rem 4rem, 4rem 4rem, auto, auto; }
+[data-theme='flat']   { --bg: var(--p-night); }
+[data-theme='navy']   { --bg: var(--p-navy); --num: var(--hot); --hand: var(--hot); background-image: var(--grid-on-dark); background-size: 4rem 4rem; }
+[data-theme='paper']  { --bg: var(--p-paper); --fg: var(--p-night); --soft: rgba(10,10,15,.76); --mute: rgba(10,10,15,.62); --hand: var(--hot-paper); background-image: var(--grid-on-paper); background-size: 4rem 4rem; }
+[data-theme='blue']   { --bg: var(--p-blue); --fg: var(--p-night); --soft: rgba(10,10,15,.86); --mute: rgba(10,10,15,.72); --num: var(--p-ice); --hand: var(--p-night); }
+[data-theme='pink']   { --bg: var(--p-pink); --fg: var(--p-night); --soft: rgba(10,10,15,.92); --mute: rgba(10,10,15,.86); --num: var(--p-paper); --hand: var(--p-night); }
+[data-theme='cobalt'] { --bg: var(--p-cobalt); --soft: rgba(244,246,250,.94); --mute: rgba(244,246,250,.84); --num: var(--p-ice); --hand: var(--p-paper); }
+[data-theme='wine']   { --bg: var(--p-wine); --soft: rgba(244,246,250,.9); --mute: rgba(244,246,250,.8); --num: var(--p-paper); --hand: var(--p-paper); }
+[data-theme='glow']   { --bg: var(--p-blue); --fg: var(--p-night); --soft: rgba(10,10,15,.88); --mute: rgba(10,10,15,.72); --hand: var(--p-night);
+                        background-image: radial-gradient(circle at 65.5% 54%, #fff 0, rgba(245,248,255,.72) 14%, rgba(245,248,255,0) 42%), linear-gradient(135deg, var(--p-blue), var(--p-blue)); }
