@@ -325,5 +325,5 @@ window.PORTFOLIO = { sections: [
     burst2: { x: 1166, y: 556, r: 79, a: -8, line: false, color: '--p-pink', text: `Hello!` },
     hand: `tell me what you sell. I'll board it.`,
     /* Con enlace: ['Email', 'correo', 'mailto:correo'] */
-    meta: [['Email', 'Josephar2447@hotmail.com', 'mailto:Josephar2447@hotmail.com'], ['Phone', '+57 318 4625453', 'tel:+573184625453']] }
+    meta: [['Email', 'Josephar2447@hotmail.com', 'mailto:Josephar2447@hotmail.com']] }
 ] };

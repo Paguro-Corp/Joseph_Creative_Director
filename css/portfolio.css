@@ -11,7 +11,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 /* El lienzo ocupa todo el ancho y crece en proporción hasta 2560 px. En pantallas más anchas,
    --g es el espacio que sobra a cada lado: lo cubren el fondo de la sección y las piezas a sangre. */
-html { --g: 0px; font-size: calc(min(100vw, 2560px) / 140); -webkit-text-size-adjust: 100%; }
+html { --g: 0px; scrollbar-color: #3b4660 var(--p-night); font-size: calc(min(100vw, 2560px) / 140); -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--p-night); color: var(--p-night); font-family: var(--f-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 #portfolio { width: 100%; }
 .band { position: relative; overflow: hidden; }
@@ -204,8 +204,8 @@ em.m { background: var(--hi); color: var(--p-night); padding: 0 .12em; }
 /* --- Cierre --------------------------------------------------------------- */
 .contact .head { left: 7rem; top: 17.2rem; font-size: 18rem; }
 .contact .hand { left: 8rem; top: 60rem; font-size: 4.6rem; transform: rotate(-1.8deg); transform-origin: 0 50%; white-space: nowrap; }
-.contact .meta { top: 88rem; grid-template-columns: 1fr 1fr; }
-.contact .meta dd { font-size: 4rem; line-height: 1.1; letter-spacing: -.035em; white-space: nowrap; }
+.contact .meta { top: 82rem; grid-template-columns: 1fr; }
+.contact .meta dd { font-size: 10rem; line-height: 1.1; letter-spacing: -.035em; white-space: nowrap; }
 .contact .meta a { color: inherit; text-decoration: none; }
 
 /* --- Film a pantalla grande ------------------------------------------------ */
@@ -448,7 +448,7 @@ em.m { background: var(--hi); color: var(--p-night); padding: 0 .12em; }
   .cover .burst { left: 33.4rem !important; top: 43.5rem !important; --r: 42 !important; }
   .cover .stack { margin-top: 8rem; }
   .band[data-theme='glow'] { background-image: radial-gradient(circle at 50% 66%, #fff 0, rgba(245,248,255,.72) 18%, rgba(245,248,255,0) 52%); }
-  .contact .meta { grid-template-columns: 1fr; } .contact .meta dd { font-size: 2.4rem; }
+  .contact .meta { grid-template-columns: 1fr; } .contact .meta dd { font-size: 2.7rem; }
   .contact .head { font-size: 7.6rem; } .contact .burst { left: 32rem !important; --r: 54 !important; } .contact .burst + .burst { display: none; } .contact .burst { top: 12rem !important; --r: 44 !important; } .contact .hand { margin-top: 3rem; }
   .cinema .tv { transform: none; } .cinema .scr { aspect-ratio: 1280/712; } .cinema .txt { display: block; } .film.cinema .txt .head { font-size: 5.6rem; margin: 1.4rem 0; }
   .g12 { grid-template-columns: 1fr 1fr; gap: 3rem 1.6rem; } .g12 > * { grid-column: 1 / -1; margin-top: 0; } .g12 > .f, .g12 > .sc { grid-column: auto; } .g12 > .lg, .g12 > .solo, .g12 > .f.bleed { grid-column: 1 / -1; }
