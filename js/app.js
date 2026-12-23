@@ -106,11 +106,10 @@
       const end = 322 + s.rows.length * 87;
       return [s.skills ? 1335 : end + 90, `${bar(s)}<h2 class="head"><span>${rich(s.title)}</span></h2><ul class="tbl">${s.rows.map(([a, b, c, d]) => `<li><span class="mono">${esc(a)}</span><b>${esc(b)}</b><p>${esc(c)}</p><span class="hand hotc">${esc(d)}</span></li>`).join('')}</ul>${s.skills ? `<div class="skills"><h3 class="head">${lines(s.skills.title)}</h3><p class="mono">${rich(s.skills.tools)}</p><ul class="pills">${s.skills.pills.map(([t, c, a]) => `<li style="--c:var(${c});--a:${a}deg">${esc(t)}</li>`).join('')}</ul></div>` : ''}`];
     },
-    /* Trayectoria: tarjetas principales + empleos anteriores en pequeño */
+    /* Trayectoria: tres tarjetas del mismo tamaño */
     career: s => {
       const logo = j => `<div class="brand"><img ${lazy}src="${esc(j.logo)}" alt="${esc(j.company)} logo" style="width:${j.w / 10}rem"></div>`;
       return ['auto', `${bar(s)}<h2 class="head"><span>${rich(s.title)}</span></h2><ol class="lead">${s.lead.map(j => `<li>${logo(j)}<p class="mono">${esc(j.period)}</p><h3>${esc(j.role)}</h3><p>${esc(j.company)}${j.also ? ` · ${esc(j.also)}` : ''}</p></li>`).join('')}</ol>
-      <ol class="also">${s.also.map(j => `<li>${logo(j)}<div><h3>${esc(j.role)}</h3><p>${esc(j.company)}</p></div><p class="mono">${esc(j.period)}</p></li>`).join('')}</ol>
       <div class="skills"><h3 class="head">${lines(s.skills.title)}</h3><ul class="pills">${s.skills.pills.map(([t, c, a]) => `<li style="--c:var(${c});--a:${a}deg">${esc(t)}</li>`).join('')}</ul></div>`, 'flow'];
     },
     /* Herramientas: una fila por categoría, todos los logos en la misma caja */
@@ -129,9 +128,9 @@
     product: s => [960, `${bar(s)}<h2 class="head big">${lines(s.title)}</h2><p class="head lines">${lines(s.lines)}</p><p class="body">${rich(s.body)}</p><div class="obj">${s.objects.map(o => `<img data-turn src="${esc(o)}" alt="">`).join('')}</div>${burst(s.burst)}`],
     /* format: 'cinema' = pantalla grande a todo el ancho (el texto va debajo) */
     film: s => {
-      const big = s.format === 'cinema';
-      return [big ? 1190 : 700, `${bar(s)}<div class="tv"><div class="scr">${s.video ? `<video src="${esc(s.video)}" ${s.poster ? `poster="${esc(s.poster)}"` : ''} muted loop playsinline controls preload="metadata"></video>` : s.frames.map(f => ph(f, 714, 406)).join('')}</div><p class="rec"><span>● REC</span><span data-clock>00:00:00</span></p></div>
-      <div class="txt"><p class="mono">${esc(s.kicker)}</p><h2 class="head">${lines(s.title)}</h2><p class="hand">${rich(s.hand)}</p><p>${rich(s.body)}</p></div>`, big ? 'cinema' : ''];
+      const big = s.format === 'cinema', tall = s.format === 'portrait';
+      return [big ? 1190 : tall ? 1090 : 700, `${bar(s)}<div class="tv"><div class="scr">${s.video ? `<video src="${esc(s.video)}" ${s.poster ? `poster="${esc(s.poster)}"` : ''}${s.alt ? ` aria-label="${esc(s.alt)}"` : ''} muted loop playsinline controls preload="${tall ? 'none' : 'metadata'}"></video>` : s.frames.map(f => ph(f, 714, 406)).join('')}</div><p class="rec"><span>● REC</span><span data-clock>00:00:00</span></p></div>
+      <div class="txt"><p class="mono">${esc(s.kicker)}</p><h2 class="head">${lines(s.title)}</h2><p class="hand">${rich(s.hand)}</p><p>${rich(s.body)}</p></div>`, big ? 'cinema' : tall ? 'portrait' : ''];
     },
     spotlight: s => {
       const A = [-2, 1.8, -1], X = [277, 712, 1146], tall = s.tall !== false;

@@ -211,6 +211,10 @@ em.m { background: var(--hi); color: var(--p-night); padding: 0 .12em; }
 /* --- Film a pantalla grande ------------------------------------------------ */
 .cinema .tv { top: 12rem; width: 126rem; height: 76.4rem; transform: rotate(-.5deg); }
 .cinema .scr { height: 66.4rem; }
+/* video vertical: 80rem de alto para que quepa entero en pantalla */
+.portrait .tv { top: 11.4rem; width: 50.6rem; height: auto; transform: rotate(-.5deg); } .portrait .scr { height: auto; aspect-ratio: 9/16; } .portrait .scr video { object-fit: contain; }
+.portrait .txt { left: 65rem; right: 7rem; top: 11.4rem; width: auto; height: 89.2rem; display: flex; flex-direction: column; justify-content: flex-end; }
+.film.portrait .txt .head { font-size: 18rem; line-height: .84; margin: 2.4rem 0 4.6rem; } .film.portrait .txt .hand { font-size: 4.4rem; line-height: 1.2; } .film.portrait .txt p:last-child { width: 56rem; margin-top: 2.4rem; font-size: 2.4rem; line-height: 1.45; }
 .cinema .txt { left: 7rem; right: 7rem; top: 95.4rem; width: auto; display: grid; grid-template-columns: 62.5rem 1fr; column-gap: 3rem; }
 .cinema .txt .mono { grid-column: 1 / -1; }
 .cinema .txt .head { font-size: 8.4rem; line-height: .88; margin: 1.4rem 0 0; grid-row: 2 / span 2; }
@@ -383,14 +387,12 @@ em.m { background: var(--hi); color: var(--p-night); padding: 0 .12em; }
 .career h3:not(.head), .tools h3 { margin: 0; font: 800 3.4rem/1 var(--f-head); font-variation-settings: 'opsz' 14; letter-spacing: -.04em; text-transform: uppercase; text-wrap: balance; }
 .career .mono { color: var(--hi); }
 .career .lead { margin-top: 5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
-.career .lead .brand { height: 17rem; }
+.career .lead .brand { height: 25rem; }
+.career .lead h3 { font-size: 4rem; }
 .career .lead .mono { margin: 2rem 0 .8rem; } .career .lead p:last-child { margin-top: 1rem; font-size: 2rem; letter-spacing: -.02em; color: var(--soft); }
-.career .also { margin-top: 4.4rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.6rem; }
-.career .also li { display: grid; grid-template-columns: 20rem 1fr; gap: .4rem 2rem; align-items: center; padding-top: 1.8rem; border-top: .2rem solid rgba(244,246,250,.26); }
-.career .also .brand { height: 7.4rem; grid-row: span 2; } .career .also h3 { font-size: 2.1rem; } .career .also p { font-size: 1.7rem; line-height: 1.4; color: var(--soft); } .career .also .mono { font-size: 1.3rem; color: var(--mute); }
 .career .skills { left: 0; right: auto; top: 0; margin-top: 7rem; min-height: 21rem; } .career .pills { left: 40rem; width: 86rem; }
 .tools { padding-bottom: 7rem; }
-.s.career { min-height: 117.4rem; }
+
 .tools .intro .head { font-size: 13rem; white-space: nowrap; }
 .tools .intro .head .m { display: inline-block; padding: 0 .12em .02em; transform: rotate(-1.7deg); }
 .tools section { display: grid; grid-template-columns: 31rem 1fr; gap: 2rem; padding: 2.4rem 0; border-top: .3rem solid var(--line); }
@@ -474,6 +476,7 @@ em.m { background: var(--hi); color: var(--p-night); padding: 0 .12em; }
   .band[data-theme='glow'] { background-image: radial-gradient(circle at 50% 66%, #fff 0, rgba(245,248,255,.72) 18%, rgba(245,248,255,0) 52%); }
   .contact .meta { grid-template-columns: 1fr; } .contact .meta dd { font-size: 2.7rem; }
   .contact .head { font-size: 7.6rem; } .contact .burst { left: 32rem !important; --r: 54 !important; } .contact .burst + .burst { display: none; } .contact .burst { top: 12rem !important; --r: 44 !important; } .contact .hand { margin-top: 3rem; }
+  .portrait .tv { transform: none; } .s.portrait .scr { aspect-ratio: 9/16; } .portrait .txt { display: block; height: auto; } .film.portrait .txt .head { font-size: 8.4rem; margin: 1.4rem 0 2rem; } .film.portrait .txt .hand { font-size: 2.6rem; } .film.portrait .txt p:last-child { width: auto; font-size: 1.8rem; margin-top: 1.4rem; }
   .cinema .tv { transform: none; } .cinema .scr { aspect-ratio: 1280/712; } .cinema .txt { display: block; } .film.cinema .txt .head { font-size: 5.6rem; margin: 1.4rem 0; }
   .g12 { grid-template-columns: 1fr 1fr; gap: 3rem 1.6rem; } .g12 > * { grid-column: 1 / -1; margin-top: 0; } .g12 > .f, .g12 > .sc { grid-column: auto; } .g12 > .lg, .g12 > .solo, .g12 > .f.bleed { grid-column: 1 / -1; }
   .s .head.xl { font-size: 6rem; } .s .lead .body { margin-top: 0; }
@@ -503,8 +506,7 @@ em.m { background: var(--hi); color: var(--p-night); padding: 0 .12em; }
   .plan h3.head { font-size: 3.4rem; margin-top: 5rem; } .shots { grid-template-columns: 1fr 1fr; gap: 2.4rem .8rem; } .shots .mono { font-size: 1rem; }
   .wallset, .wallset.n4 { margin: 0 -2.4rem; gap: .5rem; grid-template-columns: 1fr 1fr; } .wallset + .wallset { margin-top: .5rem; } .wallset.n5 .zoom:first-child { grid-row: auto; grid-column: 1 / -1; aspect-ratio: 4/5; height: auto; }
   .viewer .pan { inset: 6.6rem 0 11rem; } .viewer p { left: 1.6rem; right: 1.6rem; bottom: 7.4rem; font-size: 1.1rem; } .viewer button { top: auto; bottom: 1.2rem; margin: 0; } .viewer [data-close] { top: 1rem; bottom: auto; }
-  .s.career, .s.tools { min-height: 0; } .career > .head { font-size: 5.2rem; } .career .lead { grid-template-columns: 1fr; gap: 3rem; margin-top: 3rem; } .career .lead .brand { height: 13rem; } .career .lead .mono { margin-top: 1.4rem; font-size: 1.2rem; } .career .lead h3 { font-size: 2.6rem; } .career .lead p:last-child { font-size: 1.6rem; margin-top: .6rem; }
-  .career .also { grid-template-columns: 1fr; gap: 1.8rem; margin-top: 3.6rem; } .career .also li { grid-template-columns: 11rem 1fr; gap: .4rem 1.4rem; } .career .also .brand { height: 6rem; } .career .also h3 { font-size: 1.7rem; } .career .also p { font-size: 1.5rem; } .career .also .mono { font-size: 1.1rem; }
+  .s.career, .s.tools { min-height: 0; } .career > .head { font-size: 5.2rem; } .career .lead { grid-template-columns: 1fr; gap: 3rem; margin-top: 3rem; } .career .lead .brand { height: 17rem; } .career .lead .mono { margin-top: 1.4rem; font-size: 1.2rem; } .career .lead h3 { font-size: 2.6rem; } .career .lead p:last-child { font-size: 1.6rem; margin-top: .6rem; }
   .career .skills { min-height: 0; } .career .pills { width: auto; }
   .tools .intro .head { font-size: 5.6rem; } .tools section { grid-template-columns: 1fr; gap: 1.8rem; padding: 1.8rem 0 2.4rem; } .tools h3 { font-size: 2.2rem; } .tools h3 br { display: none; } .tools ul { grid-template-columns: repeat(5, 1fr); gap: 1.8rem .2rem; } .tools li { font-size: 1.15rem; } .tools li span { width: 5.8rem; height: 5.8rem; border-radius: 1.3rem; margin-bottom: .7rem; } .tools li img { width: 4rem; height: 4rem; }
   .s .years { margin: 5rem -2.4rem -5.6rem; padding: 3.6rem 2.4rem 4rem; height: auto; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.2rem; row-gap: 3rem; } .years > b { font-size: 12.6rem; } .s .years .head { font-size: 2.45rem; } .years ul { grid-column: 1 / -1; } .years li { font-size: 2.4rem; line-height: 5rem; }

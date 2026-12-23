@@ -63,16 +63,13 @@ window.PORTFOLIO = { sections: [
       { n: '03', to: 'jeffrey', color: '--p-indigo', a: -4, image: P3 + 'detail-01.jpg', title: `Jeffrey\nLevinson`, sub: 'Three Nights campaign', hand: `one bag, one night, no speech` },
       { n: '04', to: 'fashion', color: '--p-cobalt', a: 4, image: { src: P4 + 'eyewear.webp', pos: '45% 50%' }, title: `AI fashion\neditorial`, sub: 'Multi-reference image generation', hand: `one face, eight cameras` } ] },
 
-  { id: 'road', type: 'career', theme: 'night', left: 'Professional experience', right: '2020 → 2025',
+  { id: 'road', type: 'career', theme: 'night', left: 'Professional experience', right: '2023 → 2025',
     title: 'How I {{got}} here',
-    /* w: ancho del logo en píxeles del lienzo. lead = tarjetas principales · also = trayectoria anterior */
+    /* w: ancho del logo en píxeles del lienzo. */
     lead: [
-      { logo: G + 'companies/market-better.webp', w: 158, company: 'Market Better', role: `GTM & AI Automation Specialist`, also: 'Growth Tech', period: '2025' },
-      { logo: G + 'companies/pareto-talent.webp', w: 200, company: 'Pareto Talent', role: 'Project Manager', period: 'May 2024 – Oct 2025' },
-      { logo: G + 'companies/pantelope.webp', w: 262, company: 'Pantelope', role: 'AI Automation Specialist', period: 'Aug 2023 – Jul 2025' } ],
-    also: [
-      { logo: G + 'companies/utb-logistics.svg', w: 168, company: 'USA Truck Brokers', role: 'Freight Broker & B2B Lead Generator', period: 'Feb – Jun 2023' },
-      { logo: G + 'companies/ch-robinson.svg', w: 168, company: 'C.H. Robinson', role: 'Freight Broker', period: 'Feb 2020 – Dec 2022' } ],
+      { logo: G + 'companies/market-better.webp', w: 214, company: 'Market Better', role: `GTM & AI Automation Specialist`, also: 'Growth Tech', period: '2025' },
+      { logo: G + 'companies/pareto-talent.webp', w: 270, company: 'Pareto Talent', role: 'Project Manager', period: 'May 2024 – Oct 2025' },
+      { logo: G + 'companies/pantelope.webp', w: 330, company: 'Pantelope', role: 'AI Automation Specialist', period: 'Aug 2023 – Jul 2025' } ],
     skills: { title: `Things I'm\n((weirdly))\npicky about`,
       pills: [['Creative direction', '--p-blue', -2], ['Storyboards', '--p-paper', 1.5], ['Casting AI characters', '--p-pink', -1], ['Moodboards', '--p-indigo', 2], ['Product imagery', '--p-paper', -1.5], ['Campaign concepts', '--p-blue', 1], ['Light and lens', '--p-indigo', -2], ['The edit', '--p-pink', 2]] } },
 
@@ -320,11 +317,11 @@ window.PORTFOLIO = { sections: [
       { from: 'Eyewear reference', to: 'Editorial integration', note: 'both cameras in place', ref: { src: P4 + 'ref-eyewear.webp', w: 736, h: 736, alt: 'Eyewear reference' }, image: { src: P4 + 'eyewear.webp', pos: '42% 50%', alt: 'The same glasses worn by the character' } },
       { from: 'Jewelry reference', to: 'Editorial integration', note: 'the M, down to the curl', ref: { src: P4 + 'ref-necklace.webp', w: 1199, h: 1599, alt: 'Necklace reference' }, image: { src: P4 + 'jewelry.webp', pos: '52% 50%', alt: 'The same necklace worn by the character' } } ] },
 
-  /* Cierre del proyecto. Al recibir el video: ponerlo en video: y borrar hide */
-  { id: 'fashion-film', type: 'film', format: 'cinema', theme: 'navy', hide: true, left: '05 · Final motion', right: 'AI fashion editorial',
-    video: P4 + 'film.mp4', poster: P4 + 'film-poster.jpg',
-    kicker: 'From still images to motion', title: `Final\nmotion`, hand: `she finally moves`,
-    body: `The editorial, in motion.` },
+  /* Cierre del proyecto. format: 'portrait' = video vertical 9:16 completo, sin recorte */
+  { id: 'fashion-film', type: 'film', format: 'portrait', theme: 'navy', left: '05 · Final motion', right: 'Campaign film · 9:16 · 43 seconds',
+    video: P4 + 'film.mp4', poster: P4 + 'film-poster.webp', alt: 'Final campaign film: the character in motion, with the ComfyUI workflow below',
+    kicker: 'AI fashion editorial', title: `Final\nmotion`, hand: `she finally moves`,
+    body: `From still images to motion. The campaign plays on top, the workflow that built it runs underneath.` },
 
   /* ===================== CIERRE ===================== */
   { id: 'workflow', type: 'rows', theme: 'night', left: 'Production workflow', right: 'Every project, same order',
