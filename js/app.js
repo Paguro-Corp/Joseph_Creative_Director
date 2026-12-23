@@ -81,7 +81,7 @@
   /* --- Módulos --- */
   const T = {
     cover: s => [1100, `${bar(s)}<h1 class="head">${lines(s.title)}<span class="mark" data-words="${esc(JSON.stringify(s.words))}">${esc(s.words[0])}</span></h1>
-      <p class="hand hand1">${rich(s.hand)}</p><p class="body">${rich(s.body)}</p>${burst(s.burst)}${stack(s.images, 440, 510)}<p class="hand hand2">${rich(s.corner)}</p>`],
+      <p class="hand hand1">${rich(s.hand)}</p><p class="body">${rich(s.body)}</p>${burst(s.burst)}${stack(s.images, 440, 510).replaceAll('loading="lazy"', 'fetchpriority="high"')}<p class="hand hand2">${rich(s.corner)}</p>`],
     marquee: s => {
       const st = `<i><svg viewBox="0 0 100 100" aria-hidden="true"><polygon fill="currentColor" points="${star(50, 50, 50, 20, 6)}"/></svg></i>`;
       const run = s.items.map(t => `<span>${esc(t)}</span>${st}`).join('');
@@ -108,13 +108,13 @@
     },
     /* Trayectoria: tarjetas principales + empleos anteriores en pequeño */
     career: s => {
-      const logo = j => `<div class="brand"><img src="${esc(j.logo)}" alt="${esc(j.company)} logo" style="width:${j.w / 10}rem"></div>`;
+      const logo = j => `<div class="brand"><img ${lazy}src="${esc(j.logo)}" alt="${esc(j.company)} logo" style="width:${j.w / 10}rem"></div>`;
       return ['auto', `${bar(s)}<h2 class="head"><span>${rich(s.title)}</span></h2><ol class="lead">${s.lead.map(j => `<li>${logo(j)}<p class="mono">${esc(j.period)}</p><h3>${esc(j.role)}</h3><p>${esc(j.company)}${j.also ? ` · ${esc(j.also)}` : ''}</p></li>`).join('')}</ol>
       <ol class="also">${s.also.map(j => `<li>${logo(j)}<div><h3>${esc(j.role)}</h3><p>${esc(j.company)}</p></div><p class="mono">${esc(j.period)}</p></li>`).join('')}</ol>
       <div class="skills"><h3 class="head">${lines(s.skills.title)}</h3><ul class="pills">${s.skills.pills.map(([t, c, a]) => `<li style="--c:var(${c});--a:${a}deg">${esc(t)}</li>`).join('')}</ul></div>`, 'flow'];
     },
     /* Herramientas: una fila por categoría, todos los logos en la misma caja */
-    tools: s => ['auto', `${bar(s)}<div class="intro"><h2 class="head">${rich(s.title)}</h2><p class="body">${rich(s.body)}</p></div>${s.groups.map(g => `<section><h3>${rich(g.title)}</h3><ul>${g.items.map(([n, f]) => `<li><span><img src="assets/00-global/tools/${esc(f)}.webp" alt="" width="224" height="224"></span>${esc(n)}</li>`).join('')}</ul></section>`).join('')}`, 'flow'],
+    tools: s => ['auto', `${bar(s)}<div class="intro"><h2 class="head">${rich(s.title)}</h2><p class="body">${rich(s.body)}</p></div>${s.groups.map(g => `<section><h3>${rich(g.title)}</h3><ul>${g.items.map(([n, f]) => `<li><span><img ${lazy}src="assets/00-global/tools/${esc(f)}.webp" alt="" width="224" height="224"></span>${esc(n)}</li>`).join('')}</ul></section>`).join('')}`, 'flow'],
     chapter: s => [980, `${bar(s)}<span class="num" aria-hidden="true">${esc(s.n)}</span><div class="lead"><h2 class="head"${s.size ? ` style="font-size:${s.size / 10}rem"` : ''}>${lines(s.title)}</h2><p class="body">${rich(s.body)}</p></div><p class="note"><span class="tape"></span>${rich(s.note)}</p>${meta(s.meta)}`],
     wide: s => [956, `${ph(s.image, 1260, 835)}<p class="cap">${esc(s.caption)}</p>`],
     framed: s => [981, `<div class="card line">${ph(s.image, 1234, 809)}</div><p class="cap">${esc(s.caption)}</p>`],
