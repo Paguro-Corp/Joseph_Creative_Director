@@ -347,6 +347,9 @@
     // El video solo corre mientras se ve en pantalla
     const vo = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), { threshold: .35 });
     document.querySelectorAll('.s video').forEach(v => vo.observe(v));
+    // Un video con preload=none empieza a descargarse dos pantallas antes de llegar a él
+    const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.preload = 'auto'; near.unobserve(e.target); } }), { rootMargin: '200% 0px' });
+    document.querySelectorAll('.s video[preload=none]').forEach(v => near.observe(v));
     animated.forEach(a => a[2] = a[0].closest('.s'));
     const loop = t => { animated.forEach(a => { if (seen.has(a[2])) a[1](t); }); requestAnimationFrame(loop); };
     requestAnimationFrame(loop);
