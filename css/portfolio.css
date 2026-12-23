@@ -9,9 +9,14 @@
 @font-face { font-family: 'Permanent Marker'; src: url(../assets/fonts/PermanentMarker.woff2) format('woff2'); font-display: block; }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { font-size: calc(min(100vw, 1400px) / 140); -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--p-ice); color: var(--p-night); font-family: var(--f-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-#portfolio { width: 140rem; max-width: 100%; margin: 0 auto; }
+/* El lienzo ocupa todo el ancho y crece en proporción hasta 2560 px. En pantallas más anchas,
+   --g es el espacio que sobra a cada lado: lo cubren el fondo de la sección y las piezas a sangre. */
+html { --g: 0px; font-size: calc(min(100vw, 2560px) / 140); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--p-night); color: var(--p-night); font-family: var(--f-body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+#portfolio { width: 100%; }
+.band { position: relative; overflow: hidden; }
+.band > .s { width: 140rem; max-width: 100%; margin: 0 auto; background: none; overflow: visible; }
+noscript { color: var(--p-paper); }
 h1, h2, h3, p, ul, dl, dd, dt, figure { margin: 0; padding: 0; }
 ul { list-style: none; }
 img { display: block; }
@@ -221,11 +226,11 @@ em.m { background: var(--hi); color: var(--p-night); padding: 0 .12em; }
 .head.xl .mark { padding: .2rem 1.8rem .3rem; margin-top: .4rem; }
 .f .ph { aspect-ratio: var(--ar); }
 .f .ph img, .to .ph img, .rw .card img, .plate img, .run img, .thumb img { transform: scale(1.014); }
-.f.bleed { margin-left: -7rem; margin-right: -7rem; }
+.f.bleed { margin-left: calc(-7rem - var(--g)); margin-right: calc(-7rem - var(--g)); }
 .f.bleed figcaption { padding: 0 7rem; }
 .f figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1.8rem; margin-top: 1.4rem; }
 .f figcaption .cap { font-size: 2.3rem; }
-.plate { margin: 5.4rem -7rem 5rem; }
+.plate { margin: 5.4rem calc(-7rem - var(--g)) 5rem; }
 .plate .ph { aspect-ratio: 1400/660; }
 .plate svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .plate path { fill: none; stroke: var(--p-paper); stroke-width: 4; stroke-linecap: round; }
@@ -253,7 +258,7 @@ em.m { background: var(--hi); color: var(--p-night); padding: 0 .12em; }
 
 .pair { display: grid; grid-template-columns: 39.5rem 1fr; column-gap: 5rem; align-items: end; margin-top: 8rem; }
 .pair.alt { grid-template-columns: 1fr 39.5rem; } .pair.alt .from { order: 2; }
-.pair .to { margin-right: -7rem; } .pair.alt .to { margin: 0 0 0 -7rem; }
+.pair .to { margin-right: calc(-7rem - var(--g)); } .pair.alt .to { margin: 0 0 0 calc(-7rem - var(--g)); }
 .pair .to .ph { aspect-ratio: 810/376; }
 .pair .mono { margin-bottom: 1.4rem; } .pair .mono b { color: var(--hot); margin-right: .8rem; }
 .pair .card, .orig .card { padding: .9rem; } .pair .card .sk, .orig .card .sk { height: auto; }
@@ -272,7 +277,7 @@ em.m { background: var(--hi); color: var(--p-night); padding: 0 .12em; }
 .orig { display: grid; grid-template-columns: 30rem 1fr; gap: 2.6rem; align-items: center; margin: 3.4rem 0 3.6rem; } .orig .card { transform: rotate(-2deg); } .orig .hand { font-size: 2.5rem; }
 .det { margin-top: 1rem; } .det .ph { aspect-ratio: 615/250; }
 .who .points dd { font-size: 1.9rem; } .who .points div { padding: 1.2rem 0 1.4rem; }
-.faces { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-left: -7rem; margin-right: -7rem; } .faces .ph { aspect-ratio: 1; }
+.faces { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-left: calc(-7rem - var(--g)); margin-right: calc(-7rem - var(--g)); } .faces .ph { aspect-ratio: 1; }
 .g12 > .facecap { margin-top: -2.8rem; }
 
 .flowline { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 5rem 3.4rem; }
@@ -356,7 +361,7 @@ em.m { background: var(--hi); color: var(--p-night); padding: 0 .12em; }
 .shots { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem; }
 .shots .mono { margin: 1.2rem 0 .3rem; font-size: 1.3rem; } .shots p:last-child { margin-top: .5rem; font-size: 1.7rem; line-height: 1.4; color: var(--soft); }
 .finale .intro .hand { font-size: 3.2rem; }
-.wallset { margin: 0 -7rem; display: grid; gap: 1rem; grid-template-columns: 2fr 1fr 1fr; }
+.wallset { margin: 0 calc(-7rem - var(--g)); display: grid; gap: 1rem; grid-template-columns: 2fr 1fr 1fr; }
 .wallset .zoom:first-child { grid-row: 1 / span 2; height: 100%; aspect-ratio: auto; }
 .wallset + .wallset { margin-top: 1rem; }
 .wallset.n4 { grid-template-columns: 1fr 1fr 1fr 1fr; } .wallset.n4 .zoom:first-child { grid-row: auto; aspect-ratio: var(--r); }
@@ -400,7 +405,6 @@ em.m { background: var(--hi); color: var(--p-night); padding: 0 .12em; }
    ========================================================================== */
 @media (max-width: 759px) {
   html { font-size: calc(100vw / 39); }
-  #portfolio { width: 100%; }
   .s:not(.marquee) { height: auto; padding: 2.4rem 2.4rem 5.6rem; display: flow-root; }
   .s:not(.marquee) > *:not(.burst):not(.num):not(.arrow) { position: relative; inset: auto; width: auto; }
   .s .bar { font-size: 1rem; line-height: 1.4; gap: 2rem; margin-bottom: 4rem; }
@@ -443,7 +447,7 @@ em.m { background: var(--hi); color: var(--p-night); padding: 0 .12em; }
   .s > .stack .card { left: calc(50% - var(--w) * .3); top: calc(50% - var(--hh) * .3); }
   .cover .burst { left: 33.4rem !important; top: 43.5rem !important; --r: 42 !important; }
   .cover .stack { margin-top: 8rem; }
-  .s[data-theme='glow'] { background-image: radial-gradient(circle at 50% 66%, #fff 0, rgba(245,248,255,.72) 18%, rgba(245,248,255,0) 52%); }
+  .band[data-theme='glow'] { background-image: radial-gradient(circle at 50% 66%, #fff 0, rgba(245,248,255,.72) 18%, rgba(245,248,255,0) 52%); }
   .contact .meta { grid-template-columns: 1fr; } .contact .meta dd { font-size: 2.4rem; }
   .contact .head { font-size: 7.6rem; } .contact .burst { left: 32rem !important; --r: 54 !important; } .contact .burst + .burst { display: none; } .contact .burst { top: 12rem !important; --r: 44 !important; } .contact .hand { margin-top: 3rem; }
   .cinema .tv { transform: none; } .cinema .scr { aspect-ratio: 1280/712; } .cinema .txt { display: block; } .film.cinema .txt .head { font-size: 5.6rem; margin: 1.4rem 0; }

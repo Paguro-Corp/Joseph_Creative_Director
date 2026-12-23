@@ -218,17 +218,24 @@
     if (h !== 'auto') el.style.setProperty('--h', h);
     if (s.type === 'marquee') el.style.setProperty('--mq', `var(${s.color})`); else el.dataset.theme = s.theme;
     el.innerHTML = html;
-    root.appendChild(el);
+    // Cada sección va dentro de una banda que lleva su fondo de borde a borde
+    if (s.type === 'marquee') return root.appendChild(el);
+    const band = document.createElement('div');
+    band.className = 'band'; band.dataset.theme = s.theme;
+    band.appendChild(el); root.appendChild(band);
   });
   document.querySelectorAll('.ph img').forEach(img => {
     const miss = () => img.parentNode.classList.add('empty');
     if (img.complete && !img.naturalWidth) miss(); else img.addEventListener('error', miss);
   });
 
-  /* --- Escala: 1rem = 10 px del lienzo de 1400 px --- */
+  /* --- Escala: el lienzo (140rem) ocupa todo el ancho, hasta MAX px --- */
+  const MAX = 2560, small = matchMedia('(max-width: 759px)');
   const fit = () => {
     const w = document.documentElement.clientWidth;
-    document.documentElement.style.fontSize = (w < 760 ? w / 39 : Math.min(w, 1400) / 140) + 'px';
+    const root = document.documentElement.style;
+    root.fontSize = (small.matches ? w / 39 : Math.min(w, MAX) / 140) + 'px';
+    root.setProperty('--g', (small.matches ? 0 : Math.max(0, (w - MAX) / 2)) + 'px');
   };
   fit(); addEventListener('resize', fit);
 
@@ -259,7 +266,7 @@
       const v = w[mod(Math.floor(t / 2500), w.length)];
       if (el.dataset.now === v) return;
       el.dataset.now = v; el.textContent = v; el.style.fontSize = '';
-      const r = parseFloat(getComputedStyle(document.documentElement).fontSize), max = (innerWidth < 760 ? 34 : 72) * r;
+      const r = parseFloat(getComputedStyle(document.documentElement).fontSize), max = (small.matches ? 34 : 72) * r;
       if (el.offsetWidth > max) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * max / el.offsetWidth / r) + 'rem';
     }]);
   });
