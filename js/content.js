@@ -63,13 +63,14 @@ window.PORTFOLIO = { sections: [
       { n: '03', to: 'jeffrey', color: '--p-indigo', a: -4, image: P3 + 'detail-01.jpg', title: `Jeffrey\nLevinson`, sub: 'Three Nights campaign', hand: `one bag, one night, no speech` },
       { n: '04', to: 'fashion', color: '--p-cobalt', a: 4, image: { src: P4 + 'eyewear.webp', pos: '45% 50%' }, title: `AI fashion\neditorial`, sub: 'Multi-reference image generation', hand: `one face, eight cameras` } ] },
 
-  { id: 'road', type: 'career', theme: 'night', left: 'Professional experience', right: '2023 → 2025',
+  { id: 'road', type: 'career', theme: 'night', left: 'Professional experience', right: 'Four companies',
     title: 'How I {{got}} here',
-    /* w: ancho del logo en píxeles del lienzo. */
+    /* w: ancho del logo en píxeles del lienzo. Sin period, se muestra url en su lugar */
     lead: [
-      { logo: G + 'companies/market-better.webp', w: 214, company: 'Market Better', role: `GTM & AI Automation Specialist`, also: 'Growth Tech', period: '2025' },
-      { logo: G + 'companies/pareto-talent.webp', w: 270, company: 'Pareto Talent', role: 'Project Manager', period: 'May 2024 – Oct 2025' },
-      { logo: G + 'companies/pantelope.webp', w: 330, company: 'Pantelope', role: 'AI Automation Specialist', period: 'Aug 2023 – Jul 2025' } ],
+      { logo: G + 'companies/pagurai.webp', w: 232, company: 'Pagurai', role: 'AI Creative Director', url: 'https://pagurai.com' },
+      { logo: G + 'companies/market-better.webp', w: 158, company: 'Market Better', role: 'Marketing Strategist', also: 'Growth Tech', period: '2025' },
+      { logo: G + 'companies/pareto-talent.webp', w: 200, company: 'Pareto Talent', role: 'Creative Director', period: 'May 2024 – Oct 2025' },
+      { logo: G + 'companies/pantelope.webp', w: 232, company: 'Pantelope', role: 'Creative Assistant', period: 'Aug 2023 – Jul 2025' } ],
     skills: { title: `Things I'm\n((weirdly))\npicky about`,
       pills: [['Creative direction', '--p-blue', -2], ['Storyboards', '--p-paper', 1.5], ['Casting AI characters', '--p-pink', -1], ['Moodboards', '--p-indigo', 2], ['Product imagery', '--p-paper', -1.5], ['Campaign concepts', '--p-blue', 1], ['Light and lens', '--p-indigo', -2], ['The edit', '--p-pink', 2]] } },
 

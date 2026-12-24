@@ -106,10 +106,10 @@
       const end = 322 + s.rows.length * 87;
       return [s.skills ? 1335 : end + 90, `${bar(s)}<h2 class="head"><span>${rich(s.title)}</span></h2><ul class="tbl">${s.rows.map(([a, b, c, d]) => `<li><span class="mono">${esc(a)}</span><b>${esc(b)}</b><p>${esc(c)}</p><span class="hand hotc">${esc(d)}</span></li>`).join('')}</ul>${s.skills ? `<div class="skills"><h3 class="head">${lines(s.skills.title)}</h3><p class="mono">${rich(s.skills.tools)}</p><ul class="pills">${s.skills.pills.map(([t, c, a]) => `<li style="--c:var(${c});--a:${a}deg">${esc(t)}</li>`).join('')}</ul></div>` : ''}`];
     },
-    /* Trayectoria: tres tarjetas del mismo tamaño */
+    /* Trayectoria: tarjetas del mismo tamaño */
     career: s => {
       const logo = j => `<div class="brand"><img ${lazy}src="${esc(j.logo)}" alt="${esc(j.company)} logo" style="width:${j.w / 10}rem"></div>`;
-      return ['auto', `${bar(s)}<h2 class="head"><span>${rich(s.title)}</span></h2><ol class="lead">${s.lead.map(j => `<li>${logo(j)}<p class="mono">${esc(j.period)}</p><h3>${esc(j.role)}</h3><p>${esc(j.company)}${j.also ? ` · ${esc(j.also)}` : ''}</p></li>`).join('')}</ol>
+      return ['auto', `${bar(s)}<h2 class="head"><span>${rich(s.title)}</span></h2><ol class="lead">${s.lead.map(j => `<li>${logo(j)}<p class="mono">${j.period ? esc(j.period) : `<a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.url.replace('https://', ''))} ↗</a>`}</p><h3>${esc(j.role)}</h3><p>${esc(j.company)}${j.also ? ` · ${esc(j.also)}` : ''}</p></li>`).join('')}</ol>
       <div class="skills"><h3 class="head">${lines(s.skills.title)}</h3><ul class="pills">${s.skills.pills.map(([t, c, a]) => `<li style="--c:var(${c});--a:${a}deg">${esc(t)}</li>`).join('')}</ul></div>`, 'flow'];
     },
     /* Herramientas: una fila por categoría, todos los logos en la misma caja */

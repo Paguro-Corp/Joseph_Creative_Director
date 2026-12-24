@@ -386,9 +386,10 @@ em.m { background: var(--hi); color: var(--p-night); padding: 0 .12em; }
 .career .brand img { height: auto; max-width: 78%; }
 .career h3:not(.head), .tools h3 { margin: 0; font: 800 3.4rem/1 var(--f-head); font-variation-settings: 'opsz' 14; letter-spacing: -.04em; text-transform: uppercase; text-wrap: balance; }
 .career .mono { color: var(--hi); }
-.career .lead { margin-top: 5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
-.career .lead .brand { height: 25rem; }
-.career .lead h3 { font-size: 4rem; }
+.career .lead { margin-top: 5rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem; }
+.career .lead .brand { height: 22rem; }
+.career .lead h3 { font-size: 3.7rem; }
+.career .lead a { color: inherit; text-underline-offset: .3em; }
 .career .lead .mono { margin: 2rem 0 .8rem; } .career .lead p:last-child { margin-top: 1rem; font-size: 2rem; letter-spacing: -.02em; color: var(--soft); }
 .career .skills { left: 0; right: auto; top: 0; margin-top: 7rem; min-height: 21rem; } .career .pills { left: 40rem; width: 86rem; }
 .tools { padding-bottom: 7rem; }
